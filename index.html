@@ -18,6 +18,8 @@
     --green: #4CAF7D;
     --blue: #4A8FE7;
     --violet: #8C7AE0;
+    --teal: #2BB3B1;
+    --orange: #E8833A;
 
     --on-dark: #E7ECF5;
     --on-dark-muted: #93A0BE;
@@ -251,6 +253,17 @@
   [data-category="agriculture"]{ border-top-color:var(--green); }
   [data-category="finance"]{ border-top-color:var(--blue); }
   [data-category="gouvernance"]{ border-top-color:var(--violet); }
+  [data-category="sig"]{ border-top-color:var(--teal); }
+  [data-category="environnement"]{ border-top-color:var(--orange); }
+  [data-category="web"]{ border-top-color:var(--gold); }
+
+  /* nouveaux projets : badge "Nouveau" + emplacements d'images à compléter */
+  .new-pill{ display:inline-block; margin-left:8px; font-family:var(--font-mono); font-size:.58rem; letter-spacing:.06em; text-transform:uppercase; background:var(--gold); color:#1A1306; padding:2px 7px; border-radius:20px; vertical-align:middle; }
+  .proj-badge.new{ left:10px; right:auto; background:var(--gold); color:#1A1306; font-weight:600; }
+  .media-slot .icon{ width:20px; height:20px; color:var(--text-3); }
+  .p-highlight{ display:flex; flex-wrap:wrap; gap:8px 18px; margin-bottom:16px; font-size:.82rem; color:var(--text-2); }
+  .p-highlight span{ display:inline-flex; align-items:center; gap:6px; }
+  .p-highlight svg{ color:var(--gold); width:14px; height:14px; }
 
   /* formation */
   .edu-timeline{ position:relative; padding-left:28px; }
@@ -346,7 +359,13 @@
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c1-3.4 3.4-5.2 6.5-5.2s5.5 1.8 6.5 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M15 14.3c2.6.2 4.3 1.9 5.2 4.6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/><path d="M9 7h7M9 11h5"/></symbol>
+  <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10"/><path d="M2 10 12 3l10 7z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.5S5 10.2 5 14.5a7 7 0 0 0 14 0C19 10.2 12 2.5 12 2.5Z"/><path d="M9 15a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-moon"viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-3.5a1.5 1.5 0 0 1 3 0V16m0 0v-3.5"/></symbol>
   <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.2c0-.9.3-1.5.7-1.8-2.5-.3-5-1.2-5-5.6 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.5.1-3 0 0 1-.3 3.1 1.1a10.6 10.6 0 0 1 5.6 0C22 4.5 23 4.8 23 4.8c.6 1.5.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.4-2.5 5.3-5 5.6.4.4.7 1.1.7 2.2V21" transform="translate(-3.5 0) scale(.85) translate(2 1)"/></symbol>
 </defs>
@@ -420,9 +439,9 @@
 <div class="stats-strip">
   <div class="wrap stats-strip-grid">
     <div class="stat-item"><div class="ic"><svg class="icon" style="width:19px;height:19px"><use href="#i-cap"/></svg></div><div><div class="t">Master MILIA</div><div class="s">Niveau d'études</div></div></div>
-    <div class="stat-item"><div class="ic"><svg class="icon" style="width:19px;height:19px"><use href="#i-layers"/></svg></div><div><div class="t">6 projets</div><div class="s">Réalisés en académique</div></div></div>
+    <div class="stat-item"><div class="ic"><svg class="icon" style="width:19px;height:19px"><use href="#i-layers"/></svg></div><div><div class="t">13 projets</div><div class="s">Académiques, hackathons &amp; stage</div></div></div>
     <div class="stat-item"><div class="ic"><svg class="icon" style="width:19px;height:19px"><use href="#i-trend"/></svg></div><div><div class="t">Compétences variées</div><div class="s">SIG, IA, Big Data</div></div></div>
-    <div class="stat-item"><div class="ic"><svg class="icon" style="width:19px;height:19px"><use href="#i-users"/></svg></div><div><div class="t">Esprit d'équipe</div><div class="s">Collaboration &amp; partage</div></div></div>
+    <div class="stat-item"><div class="ic"><svg class="icon" style="width:19px;height:19px"><use href="#i-users"/></svg></div><div><div class="t">2 hackathons</div><div class="s">Sélectionnée FIC 2026 &amp; SOCOCIM</div></div></div>
   </div>
 </div>
 
@@ -453,6 +472,63 @@
     <div class="proj-carousel">
       <button class="carousel-btn prev" id="proj-prev" aria-label="Précédent"><svg class="icon" style="width:16px;height:16px; transform:rotate(180deg)"><use href="#i-arrow"/></svg></button>
       <div class="proj-grid" id="proj-scroll">
+      <!-- ===== Projets récents (2026) ===== -->
+      <div class="proj-tile">
+        <a class="proj-link" href="#proj-sensat">
+        <div class="proj-media" style="background:linear-gradient(150deg,#1F6E7A,#0C2A33)">
+          <!-- Remplacer par : <img src="images/sensat.png" alt="Plateforme SENSAT" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px"/> -->
+          <svg class="icon"><use href="#i-satellite"/></svg><span>Plateforme de télémesures</span>
+          <div class="proj-badge new">Nouveau</div>
+          <div class="proj-badge">Stage</div>
+        </div>
+        <div class="proj-body"><h4>Stage SENSAT — GAINDESAT-1A</h4><p>Télémesures du 1er satellite sénégalais</p><div class="proj-tags"><span>Ingestion</span><span>Archivage</span><span>Visualisation</span></div></div>
+        </a>
+      </div>
+      <div class="proj-tile">
+        <a class="proj-link" href="#proj-artu">
+        <div class="proj-media" style="background:linear-gradient(150deg,#A4581F,#3D1F0A)">
+          <img src="images/zone_risque_innodandation.png" alt="Carte du risque d'inondation" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px"/>
+          
+          <div class="proj-badge new">Nouveau</div>
+          <div class="proj-badge">Force-N 2026</div>
+        </div>
+        <div class="proj-body"><h4>ARTU MBËNN MI</h4><p>Prévision &amp; alerte inondations — Touba</p><div class="proj-tags"><span>Télédétection</span><span>IA</span><span>WhatsApp</span></div></div>
+        </a>
+      </div>
+      <div class="proj-tile">
+        <a class="proj-link" href="#proj-sengeo">
+        <div class="proj-media" style="background:linear-gradient(150deg,#1F6E7A,#0C2A33)">
+          <img src="images/carte_sengeo.png" alt="Carte des points géodésiques" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px"/>
+          
+          <div class="proj-badge new">Nouveau</div>
+          <div class="proj-badge">Web SIG</div>
+        </div>
+        <div class="proj-body"><h4>SénGeo</h4><p>Portail des points géodésiques du Sénégal</p><div class="proj-tags"><span>GeoDjango</span><span>PostGIS</span><span>Leaflet</span></div></div>
+        </a>
+      </div>
+      <div class="proj-tile">
+        <a class="proj-link" href="#proj-solaire">
+        <div class="proj-media" style="background:linear-gradient(150deg,#A4581F,#3D1F0A)">
+          <img src="images/tableau_de_bord_solaire.jpg" alt="Supervision de la centrale solaire" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px"/>
+          
+          <div class="proj-badge new">Nouveau</div>
+          <div class="proj-badge">Innovation</div>
+        </div>
+        <div class="proj-body"><h4>Supervision solaire — Podor</h4><p>Centrales solaires décentralisées (ICMPodor)</p><div class="proj-tags"><span>API Growatt</span><span>Python</span><span>SIG</span></div></div>
+        </a>
+      </div>
+      <div class="proj-tile">
+        <a class="proj-link" href="#proj-publiept">
+        <div class="proj-media" style="background:linear-gradient(150deg,#8A6A2A,#33270F)">
+          <img src="images/acceuil_publiept.png" alt="Accueil PubliEPT" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px"/>
+          
+          <div class="proj-badge new">Nouveau</div>
+          <div class="proj-badge">Django</div>
+        </div>
+        <div class="proj-body"><h4>PubliEPT</h4><p>Gestion des publications des enseignants</p><div class="proj-tags"><span>Django</span><span>Filtres</span><span>Statistiques</span></div></div>
+        </a>
+      </div>
+      <!-- ===== Projets précédents ===== -->
       <div class="proj-tile">
         <a class="proj-link" href="#proj-tb-sentinelle">
         <div class="proj-media" style="background:linear-gradient(150deg,#7A2E43,#3A1522)">
@@ -530,7 +606,7 @@
       </div>
       <div>
         <div class="fact"><div class="k">Spécialisation</div><div class="v">SIG &amp; télédétection, science des données, ingénierie logicielle</div></div>
-        <div class="fact"><div class="k">Terrains d'application</div><div class="v">Santé publique, agriculture, finance mobile, gouvernance publique</div></div>
+        <div class="fact"><div class="k">Terrains d'application</div><div class="v">Santé publique, agriculture, finance mobile, gouvernance publique, environnement &amp; énergie, spatial</div></div>
         
       </div>
     </div>
@@ -547,16 +623,90 @@
       <button class="filter-btn" data-filter="agriculture"><span class="dot" style="background:var(--green)"></span>Agriculture</button>
       <button class="filter-btn" data-filter="finance"><span class="dot" style="background:var(--blue)"></span>Finance / temps réel</button>
       <button class="filter-btn" data-filter="gouvernance"><span class="dot" style="background:var(--violet)"></span>Gouvernance</button>
+      <button class="filter-btn" data-filter="sig"><span class="dot" style="background:var(--teal)"></span>Géomatique &amp; spatial</button>
+      <button class="filter-btn" data-filter="environnement"><span class="dot" style="background:var(--orange)"></span>Environnement &amp; énergie</button>
+      <button class="filter-btn" data-filter="web"><span class="dot" style="background:var(--gold)"></span>Plateformes web</button>
     </div>
     <div class="projects">
+      <!-- ===================== PROJETS RÉCENTS (2026) ===================== -->
+      <article id="proj-sensat" class="project-card" data-category="sig">
+        <div class="p-head"><div><div class="p-eyebrow"><span class="dot" style="background:var(--teal)"></span>Spatial · Stage<span class="new-pill">Nouveau</span></div><div class="p-title">Stage SENSAT — satellite GAINDESAT-1A</div></div><span class="badge">Oct. 2026 – Janv. 2027</span></div>
+        <p class="p-desc">Stage de 3 mois au sein du projet SENSAT : conception d'une plateforme d'ingestion, d'archivage et de visualisation des télémesures du satellite GAINDESAT-1A, premier satellite du Sénégal. Travail encadré par l'équipe technique du projet, avec un point d'avancement hebdomadaire.</p>
+        <div class="p-highlight"><span><svg class="icon"><use href="#i-briefcase"/></svg>Stage en cours</span><span><svg class="icon"><use href="#i-check"/></svg>Suivi hebdomadaire avec l'encadrement</span></div>
+        <div class="tags"><span class="tag">Télémesures</span><span class="tag">Ingestion de données</span><span class="tag">Archivage</span><span class="tag">Dashboard</span></div>
+        <div class="media-row">
+          <div class="media-slot"><svg class="icon"><use href="#i-image"/></svg><span>Capture à ajouter : tableau de bord des télémesures</span></div>
+          <div class="media-slot"><svg class="icon"><use href="#i-image"/></svg><span>Capture à ajouter : architecture de la plateforme</span></div>
+        </div>
+      </article>
+
+      <article id="proj-artu" class="project-card" data-category="environnement">
+        <div class="p-head"><div><div class="p-eyebrow"><span class="dot" style="background:var(--orange)"></span>Environnement · Hackathon<span class="new-pill">Nouveau</span></div><div class="p-title">ARTU MBËNN MI — « Anticiper l'eau, protéger les vies »</div></div><span class="badge">Force-N Innovation Challenge 2026</span></div>
+        <p class="p-desc">Plateforme de prédiction du risque d'inondation combinant IA et télédétection, avec alerte des populations sur WhatsApp en texte et en vocal wolof. Zone pilote : Touba / Mbacké (région de Diourbel). Projet de l'équipe WAA-MILIA, sélectionné au Force-N Innovation Challenge 2026.</p>
+        <div class="p-highlight"><span><svg class="icon"><use href="#i-award"/></svg>Projet sélectionné — FIC 2026</span><span><svg class="icon"><use href="#i-users"/></svg>Mon rôle : télédétection &amp; SIG (traitement satellite, cartographie des zones à risque)</span></div>
+        <div class="tags"><span class="tag">Télédétection</span><span class="tag">IA / prédiction</span><span class="tag">SIG</span><span class="tag">WhatsApp</span><span class="tag">Wolof vocal</span></div>
+        <div class="media-row">
+          <div class="media-slot"><img src="images/zone_risque_innodandation.png" alt="Carte des zones à risque d'inondation" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Carte des zones à risque d'inondation</span></div>
+          <div class="media-slot"><img src="images/alerte_innodation_wtsp.png" alt="Exemple d'alerte WhatsApp inondation" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Exemple d'alerte WhatsApp</span></div>
+          <div class="media-slot"><svg class="icon"><use href="#i-image"/></svg><span>Capture à ajouter : architecture de la solution</span></div>
+        </div>
+        <div class="p-docs"><b>Dépôt GitHub :</b>
+          <ul class="docs-list">
+            <li><a href="https://github.com/mama062/artu_mbenn_mi" target="_blank" rel="noopener">artu_mbenn_mi</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article id="proj-sengeo" class="project-card" data-category="sig">
+        <div class="p-head"><div><div class="p-eyebrow"><span class="dot" style="background:var(--teal)"></span>Géomatique · Web SIG<span class="new-pill">Nouveau</span></div><div class="p-title">SénGeo — Portail des points géodésiques du Sénégal</div></div><span class="badge">Web SIG</span></div>
+        <p class="p-desc">Portail national de gestion, de visualisation et d'analyse des points géodésiques : carte interactive, fiche détaillée par point (type, statut, ellipsoïde IAG-GRS80, matérialisation, observations et précisions planimétrique/altimétrique), photos, recherche des points les plus proches, statistiques et mise à jour des informations. Volet calcul : ajustement de réseau GNSS (WGS84, UTM 28N).</p>
+        <div class="tags"><span class="tag">Django + GeoDjango</span><span class="tag">PostGIS</span><span class="tag">Leaflet</span><span class="tag">QGIS</span><span class="tag">GNSS</span></div>
+        <div class="media-row">
+          <div class="media-slot"><img src="images/carte_sengeo.png" alt="Carte interactive SénGeo" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Carte interactive</span></div>
+          <div class="media-slot"><img src="images/fiche_sengeo.png" alt="Fiche détaillée d'un point géodésique" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Fiche d'un point</span></div>
+          <div class="media-slot"><img src="images/statatistique_sengeo.png" alt="Page statistiques SénGeo" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Page statistiques</span></div>
+        </div>
+      </article>
+
+      <article id="proj-solaire" class="project-card" data-category="environnement">
+        <div class="p-head"><div><div class="p-eyebrow"><span class="dot" style="background:var(--orange)"></span>Énergie · Innovation<span class="new-pill">Nouveau</span></div><div class="p-title">Supervision de centrales solaires décentralisées</div></div><span class="badge">Projet d'innovation</span></div>
+        <p class="p-desc">Système de supervision et d'aide à la maintenance de centrales solaires, à partir des données réelles de la centrale ICMPodor (Podor) récupérées via l'API Growatt. Extension à plusieurs sites par génération de données, suivi en temps réel et exposition des données via une API.</p>
+        <div class="tags"><span class="tag">API Growatt</span><span class="tag">Python</span><span class="tag">Temps réel</span><span class="tag">API REST</span><span class="tag">SIG</span></div>
+        <div class="media-row">
+          <div class="media-slot"><img src="images/tableau_de_bord_solaire.jpg" alt="Tableau de bord de supervision solaire" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Tableau de bord de production</span></div>
+          <div class="media-slot"><img src="images/labo_ecretage_solaire.jpg" alt="Visualisation d'écrêtage solaire" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Analyse d'écrêtage</span></div>
+          <div class="media-slot"><img src="images/architecture_solaire.png" alt="Architecture de la solution solaire" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Architecture de la solution</span></div>
+        </div>
+      </article>
+
+      <article id="proj-publiept" class="project-card" data-category="web">
+        <div class="p-head"><div><div class="p-eyebrow"><span class="dot" style="background:var(--gold)"></span>Plateforme web · Django<span class="new-pill">Nouveau</span></div><div class="p-title">PubliEPT — Gestion des publications des enseignants</div></div><span class="badge">Projet DevWeb 2</span></div>
+        <p class="p-desc">Plateforme centralisant les publications des enseignants de l'EPT (conférences, journaux, preprints, communications), conçue à partir des besoins recueillis auprès de l'enseignant commanditaire. Recherche fluide avec filtres par spécialité, année, auteur et financement ; suivi des statistiques, des financements et des supports de publication ; trois profils (visiteur, enseignant, administrateur).</p>
+        <div class="tags"><span class="tag">Django</span><span class="tag">Recueil des besoins</span><span class="tag">Filtres &amp; recherche</span><span class="tag">Statistiques</span></div>
+        <div class="media-row">
+          <div class="media-slot"><img src="images/liste_publication_publiept.png" alt="Liste filtrée des publications PubliEPT" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Liste filtrée des publications</span></div>
+          <div class="media-slot"><img src="images/statatistique_publiept.png" alt="Statistiques PubliEPT" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Statistiques</span></div>
+          <div class="media-slot"><img src="images/administrateur_publiept.png" alt="Espace administrateur PubliEPT" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Espace administrateur</span></div>
+          <div class="media-slot"><img src="images/acceuil_publiept.png" alt="Page d'accueil PubliEPT" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Page d'accueil</span></div>
+          <div class="media-slot"><img src="images/annuaire_chercheur_publiept.png" alt="Annuaire des chercheurs PubliEPT" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Annuaire des chercheurs</span></div>
+          <div class="media-slot"><img src="images/specialite_publiept.png" alt="Recherche par spécialité PubliEPT" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Recherche par spécialité</span></div>
+        </div>
+        <div class="p-docs"><b>Dépôt GitHub :</b>
+          <ul class="docs-list">
+            <li><a href="https://github.com/mama062/PubliEpt" target="_blank" rel="noopener">PubliEpt</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ===================== PROJETS PRÉCÉDENTS ===================== -->
       <article id="proj-tb-sentinelle" class="project-card" data-category="sante">
         <div class="p-head"><div><div class="p-eyebrow"><span class="dot" style="background:var(--rose)"></span>Santé publique</div><div class="p-title">TB-Sentinelle</div></div><span class="badge">Projet Transversal</span></div>
         <p class="p-desc">Système d'alerte précoce pour la tuberculose au Sénégal, combinant des données épidémiologiques, climatiques et socio-économiques régionales (PNT). Détection d'anomalies par z-score glissant sur une base hebdomadaire consolidée (fenêtre de 8 semaines).</p>
         <div class="tags"><span class="tag">Django + GeoDjango</span><span class="tag">PostGIS</span><span class="tag">Leaflet</span><span class="tag">Z-score / fenêtre 8 sem.</span><span class="tag">geobr / IBGE</span></div>
         <div class="media-row">
-          <div class="media-slot"><img src="images/dach_tub.png" alt="Dashboard Leaflet multi-pages" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Dashboard Leaflet multi-pages</span></div>
-          <div class="media-slot"><img src="images/alerte_tub.png" alt="Carte choroplèthe des alertes" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Carte choroplèthe des alertes</span></div>
-          <div class="media-slot"><img src="images/detection_tub.jpg" alt="Courbe de détection d'anomalies" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Courbe de détection d'anomalies</span></div>
+          <div class="media-slot"><img src="images/alerte_tub.png" alt="Alerte tuberculose détectée" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Alerte tuberculose</span></div>
+          <div class="media-slot"><img src="images/diag_tub.png" alt="Diagnostic TB-Sentinelle" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Vue diagnostic</span></div>
+          <div class="media-slot"><img src="images/dossier_tub.png" alt="Dossier patient TB-Sentinelle" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Dossier patient</span></div>
         </div>
         
       </article>
@@ -588,6 +738,11 @@
           <div class="media-slot"><img src="images/architecture_agri.png" alt="Schéma du pipeline Bronze/Silver/Gold" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Schéma du pipeline Bronze/Silver/Gold</span></div>
           <div class="media-slot"><img src="images/alerte_agri.jpg" alt="Alerte d'anomalie détectée" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Alerte d'anomalie détectée</span></div>
         </div>
+        <div class="p-docs"><b>Dépôt GitHub :</b>
+          <ul class="docs-list">
+            <li><a href="https://github.com/mama062/agritech" target="_blank" rel="noopener">agritech</a></li>
+          </ul>
+        </div>
         
       </article>
 
@@ -606,6 +761,7 @@
             <li><a href="docs/Presentation_WaveGuard.pptx" target="_blank" rel="noopener">Présentation WaveGuard (PPTX)</a></li>
             <li><a href="docs/producer.py" download>producer.py (télécharger)</a></li>
             <li><a href="docs/docker-compose.yml" download>docker-compose.yml</a></li>
+            <li><a href="https://github.com/mama062/waveguard-realtime-fraud-detection" target="_blank" rel="noopener">Dépôt GitHub WaveGuard</a></li>
           </ul>
         </div>
       </article>
@@ -615,12 +771,13 @@
         <p class="p-desc">Système intégré de gestion des marchés et approvisionnements en équipement pour l'UFR Science de l'Ingénieur (Université Iba Der Thiam de Thiès). Modélisation complète : diagrammes de classes, cas d'utilisation, état, activité et trois diagrammes de séquence.</p>
         <div class="tags"><span class="tag">UML</span><span class="tag">Diagramme de classes</span><span class="tag">Cas d'utilisation</span><span class="tag">Séquence</span></div>
         <div class="media-row">
+          <div class="media-slot"><video controls preload="metadata" style="width:100%;height:100%;object-fit:cover;border-radius:8px"><source src="images/video_sigmae.mp4" type="video/mp4"/>Votre navigateur ne supporte pas la lecture vidéo.</video><span>Démonstration SIGMAE (UML + Java)</span></div>
           <div class="media-slot"><img src="images/diagramme_classe.png" alt="Diagramme de classes" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Diagramme de classes</span></div>
           <div class="media-slot"><img src="images/use_case.png" alt="Diagramme de cas d'utilisation" style="width:100%;height:100%;object-fit:cover;border-radius:8px"/><span>Diagramme de cas d'utilisation</span></div>
         </div>
         <div class="p-docs"><b>Documents utiles :</b>
           <ul class="docs-list">
-            <li><a href="docs/Cahier_de_charge_%26specification_technique.pdf" target="_blank" rel="noopener">Cahier des charges (DOCX)</a></li>
+            <li><a href="docs/Cahier_de_charge_%26specification_technique.pdf" target="_blank" rel="noopener">Cahier des charges (PDF)</a></li>
             <li><a href="docs/SIGMAE_Presentation_UML.pptx" target="_blank" rel="noopener">Présentation SIGMAE (PPTX)</a></li>
           </ul>
         </div>
@@ -651,6 +808,11 @@
       <div class="edu-node"><div class="period">2022 – 2025</div><div class="deg">Licence Géomatique</div><div class="school">Université Iba Der Thiam de Thiès — UFR SI</div></div>
       <div class="edu-node"><div class="period">2021 – 2022</div><div class="deg">Baccalauréat scientifique</div><div class="school">Lycée de Toglou, Thiès</div></div>
     </div>
+    <div class="sec-head-l" style="margin-top:52px;"><div class="sec-eyebrow">Expérience &amp; distinctions</div><h2>Parcours professionnel</h2></div>
+    <div class="edu-timeline">
+      <div class="edu-node"><div class="period">Oct. 2026 – Janv. 2027</div><div class="deg">Stagiaire — Projet SENSAT (satellite GAINDESAT-1A)</div><div class="school">Plateforme d'ingestion, d'archivage et de visualisation des télémesures</div></div>
+      <div class="edu-node"><div class="period">2026</div><div class="deg">Projet sélectionné — Force-N Innovation Challenge</div><div class="school">ARTU MBËNN MI, équipe WAA-MILIA (télédétection &amp; SIG)</div></div>
+    </div>
     <div class="sec-head-l" style="margin-top:52px; margin-bottom:0;"><div class="sec-eyebrow">Langues</div><h2>Langues parlées</h2></div>
     <div class="lang-row">
       <div class="lang-pill"><span class="dot" style="background:var(--gold)"></span>Français<span class="tag" style="margin-left:2px">langue de travail</span></div>
@@ -666,7 +828,7 @@
   <div class="wrap">
     <div class="footer-main" style="grid-template-columns:1fr 1fr 1fr; padding-top:36px;">
       <div class="footer-contact-card">
-        <div class="ic"><svg class="icon" style="width:20px;height:20px"><use href="mailto:cfatou167@gmail.com"/></svg></div>
+        <div class="ic"><svg class="icon" style="width:20px;height:20px"><use href="#i-mail"/></svg></div>
         <div><h4>Restons en contact !</h4><p>N'hésite pas à me contacter pour discuter de projets ou d'opportunités.</p></div>
       </div>
       <div class="contact-list">
@@ -676,7 +838,7 @@
       </div>
       <div class="quote-block">
         <span style="color:var(--gold); font-family:var(--font-display); font-size:1.3rem;">&ldquo;</span>
-        La meilleure façon de prédire l'avenir est de le créer. <span style="color:var(--gold); font-family:var(--font-display); font-size:1.3rem;">&ldquo;</span>
+        La meilleure façon de prédire l'avenir est de le créer. <span style="color:var(--gold); font-family:var(--font-display); font-size:1.3rem;">&rdquo;</span>
         <div style="margin-top:8px; font-size:.78rem; color:var(--on-dark-muted); font-weight:400;">— Peter Drucker</div>
         
       </div>
@@ -686,7 +848,7 @@
         <a href="mailto:cfatou167@gmail.com" title="Email"><svg class="icon" style="width:18px;height:18px"><use href="#i-mail"/></svg></a>
       </div>
     </div>
-    <div class="footer-note">FATOU CAMARA · PORTFOLIO · MISE À JOUR AOÛT 2026</div>
+    <div class="footer-note">FATOU CAMARA · PORTFOLIO · MISE À JOUR NOVEMBRE 2026</div>
   </div>
 </footer>
 
@@ -723,7 +885,7 @@
   })();
 
   // Nav active link on scroll
-  const sections = ['accueil','profil','competences','projets','certifications','contact'].map(id => document.getElementById(id)).filter(Boolean);
+  const sections = ['accueil','profil','competences','projets','contact'].map(id => document.getElementById(id)).filter(Boolean);
   const navLinks = document.querySelectorAll('.nav-links a');
   const io2 = new IntersectionObserver((entries) => {
     entries.forEach(e => {
